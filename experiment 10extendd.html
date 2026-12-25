@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopEase Navbar</title>
+<style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+  }
+
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #222;
+    color: white;
+    padding: 15px 30px;
+    flex-wrap: wrap; /* ye joda hai */
+  }
+
+  .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+  }
+
+  .menu {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+  }
+
+  .menu a, .right a {
+    color: white;
+    text-decoration: none;
+    font-size: 1rem;
+  }
+
+  .right {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+
+  .content {
+    padding: 20px;
+  }
+
+  /* ye 2 line nayi jodi hai */
+  #menu-toggle { display: none; }
+  .hamburger { display: none; font-size: 1.8rem; cursor: pointer; }
+
+  /* Mobile View */
+  @media (max-width: 768px) {
+    .hamburger { display: block; } /* ye joda hai */
+
+    .menu {
+      display: none; /* pehle column tha, ab chhupa diya */
+      flex-direction: column;
+      text-align: center;
+      gap: 10px;
+      width: 100%;
+      order: 3;
+      padding-top: 15px;
+    }
+
+    /* ≡ dabane par menu khulega, ye joda hai */
+    #menu-toggle:checked ~ .menu { display: flex; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo">ShopEase</div>
+
+  <!-- ye 2 line nayi jodi hai -->
+  <input type="checkbox" id="menu-toggle">
+  <label for="menu-toggle" class="hamburger">≡</label>
+
+  <ul class="menu">
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Products</a></li>
+    <li><a href="#">Categories</a></li>
+    <li><a href="#">Deals</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+
+  <div class="right">
+    <a href="#">Cart 🛒</a>
+    <a href="#">Login</a>
+  </div>
+</nav>
+
+<div class="content">
+  <h2>Welcome to ShopEase!</h2>
+  <p>Your one-stop destination for all shopping needs.</p>
+</div>
+
+</body>
+</html>
